@@ -129,8 +129,7 @@ class GoCardlessService
                 'institution_id' => $endUserAgreement->institutionId,
                 'reference' => $referenceId,
                 'agreement' => $endUserAgreement->id,
-            ])
-            ->dump();
+            ]);
 
         $this->assertSuccess($response);
 
@@ -186,6 +185,26 @@ class GoCardlessService
 
         return collect((array) $response->json('balances'))
             ->map(fn (array $item) => AccountBalance::fromResponse($item));
+    }
+
+    /**
+     * Gets the list of transactions (booked and pending) for an account ID.
+     *
+     * @return Collection<Transaction>
+     *
+     * @throws GoCardlessException
+     * @throws ConnectionException
+     */
+    public function getAccountTransactions(string $id): Collection
+    {
+        $response = $this->getClient()
+            ->get(self::BASE_URL.'/accounts/'.$id.'/transactions/');
+
+        $this->assertSuccess($response);
+
+        return collect((array) $response->json('transactions'))
+            ->flatten(1) // Merge booked and pending transactions
+            ->map(fn (array $item) => Transaction::fromResponse($item));
     }
 
     /**
