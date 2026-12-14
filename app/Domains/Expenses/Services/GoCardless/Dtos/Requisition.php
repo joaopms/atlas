@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domains\Expenses\Services\GoCardless;
+namespace App\Domains\Expenses\Services\GoCardless\Dtos;
 
 final readonly class Requisition
 {

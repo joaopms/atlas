@@ -2,6 +2,14 @@
 
 namespace App\Domains\Expenses\Services\GoCardless;
 
+use App\Domains\Expenses\Services\GoCardless\Dtos\AccessToken;
+use App\Domains\Expenses\Services\GoCardless\Dtos\Account;
+use App\Domains\Expenses\Services\GoCardless\Dtos\AccountBalance;
+use App\Domains\Expenses\Services\GoCardless\Dtos\EndUserAgreement;
+use App\Domains\Expenses\Services\GoCardless\Dtos\Institution;
+use App\Domains\Expenses\Services\GoCardless\Dtos\RefreshToken;
+use App\Domains\Expenses\Services\GoCardless\Dtos\Requisition;
+use App\Domains\Expenses\Services\GoCardless\Dtos\Transaction;
 use Domains\Expenses\Services\GoCardless\GoCardlessServiceTest;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;

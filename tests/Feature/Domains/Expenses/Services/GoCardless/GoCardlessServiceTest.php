@@ -2,15 +2,15 @@
 
 namespace Domains\Expenses\Services\GoCardless;
 
-use App\Domains\Expenses\Services\GoCardless\AccessToken;
-use App\Domains\Expenses\Services\GoCardless\Account;
-use App\Domains\Expenses\Services\GoCardless\AccountBalance;
-use App\Domains\Expenses\Services\GoCardless\EndUserAgreement;
+use App\Domains\Expenses\Services\GoCardless\Dtos\AccessToken;
+use App\Domains\Expenses\Services\GoCardless\Dtos\Account;
+use App\Domains\Expenses\Services\GoCardless\Dtos\AccountBalance;
+use App\Domains\Expenses\Services\GoCardless\Dtos\EndUserAgreement;
+use App\Domains\Expenses\Services\GoCardless\Dtos\Institution;
+use App\Domains\Expenses\Services\GoCardless\Dtos\RefreshToken;
+use App\Domains\Expenses\Services\GoCardless\Dtos\Requisition;
+use App\Domains\Expenses\Services\GoCardless\Dtos\Transaction;
 use App\Domains\Expenses\Services\GoCardless\GoCardlessService;
-use App\Domains\Expenses\Services\GoCardless\Institution;
-use App\Domains\Expenses\Services\GoCardless\RefreshToken;
-use App\Domains\Expenses\Services\GoCardless\Requisition;
-use App\Domains\Expenses\Services\GoCardless\Transaction;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
 use PHPUnit\Framework\Attributes\Test;
