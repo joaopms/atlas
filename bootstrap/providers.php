@@ -1,8 +1,14 @@
 <?php
 
-return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\Filament\AdminPanelProvider::class,
+use App\Domains\Expenses\ExpensesServiceProvider;
+use App\Domains\Inventory\InventoryServiceProvider;
+use App\Providers\AppServiceProvider;
+use App\Providers\Filament\AdminPanelProvider;
 
-    App\Domains\Inventory\InventoryServiceProvider::class,
+return [
+    AppServiceProvider::class,
+    AdminPanelProvider::class,
+
+    InventoryServiceProvider::class,
+    ExpensesServiceProvider::class,
 ];
